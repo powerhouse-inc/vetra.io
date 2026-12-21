@@ -42,6 +42,11 @@ export type ConnectApp = {
    * `PH_WORKFLOWS_ENABLED`; neither implies the other.
    */
   workflowsEnabled?: boolean
+  /**
+   * Show Connect's sign-in gate on every page while nobody is signed in, for
+   * an environment whose drives are all private (powerhouse#3525).
+   */
+  requireSignIn?: boolean
 }
 
 export type ConnectPackages = {

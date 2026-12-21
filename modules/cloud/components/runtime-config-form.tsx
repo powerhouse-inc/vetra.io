@@ -188,6 +188,13 @@ function AppSection({ form, overrides }: SectionProps) {
         label="Workflows enabled"
         description="Loads the workflow package in Connect: the workflow and connection editors plus Workflow Studio. The engine that runs them is switched on separately with the Workflows add-on."
       />
+      <SwitchField
+        form={form}
+        overrides={overrides}
+        path="app.requireSignIn"
+        label="Require sign-in"
+        description="Shows a sign-in page on every page until the visitor signs in with Renown. Turn it on when all of this environment's drives are private: without it, a visitor who is not signed in sees an empty app. Who may read what is still decided by the switchboard."
+      />
     </SectionCard>
   )
 }
@@ -653,6 +660,8 @@ function buildFormValues(overrides: PHConnectRuntimeConfig): ConnectRuntimeConfi
       basePath: overrides.app?.basePath ?? DEFAULT_CONNECT_CONFIG.app.basePath,
       workflowsEnabled:
         overrides.app?.workflowsEnabled ?? DEFAULT_CONNECT_CONFIG.app.workflowsEnabled,
+      requireSignIn:
+        overrides.app?.requireSignIn ?? DEFAULT_CONNECT_CONFIG.app.requireSignIn,
     },
     packages: {
       externalEnabled:
@@ -735,6 +744,12 @@ function pruneToOverrides(values: ConnectRuntimeConfigFormValues): PHConnectRunt
     values.app.workflowsEnabled !== DEFAULT_CONNECT_CONFIG.app.workflowsEnabled
   ) {
     app.workflowsEnabled = values.app.workflowsEnabled
+  }
+  if (
+    values.app?.requireSignIn !== undefined &&
+    values.app.requireSignIn !== DEFAULT_CONNECT_CONFIG.app.requireSignIn
+  ) {
+    app.requireSignIn = values.app.requireSignIn
   }
   if (Object.keys(app).length > 0) out.app = app
 

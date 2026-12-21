@@ -14,6 +14,7 @@ export type DefaultConnectConfig = {
     logLevel: LogLevel
     basePath: string
     workflowsEnabled: boolean
+    requireSignIn: boolean
   }
   packages: {
     externalEnabled: boolean
@@ -63,6 +64,7 @@ export const DEFAULT_CONNECT_CONFIG: DefaultConnectConfig = {
     logLevel: 'info',
     basePath: '/',
     workflowsEnabled: false,
+    requireSignIn: false,
   },
   packages: {
     externalEnabled: true,

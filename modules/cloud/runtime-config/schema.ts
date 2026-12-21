@@ -50,6 +50,7 @@ export const appSchema = z
     logLevel: logLevelSchema.optional(),
     basePath: z.string().optional(),
     workflowsEnabled: z.boolean().optional(),
+    requireSignIn: z.boolean().optional(),
   })
   .strict()
 
@@ -131,6 +132,7 @@ export const connectRuntimeConfigJsonSchema = {
         logLevel: { type: 'string', enum: ['debug', 'info', 'warn', 'error'] },
         basePath: { type: 'string' },
         workflowsEnabled: { type: 'boolean' },
+        requireSignIn: { type: 'boolean' },
       },
     },
     packages: {
