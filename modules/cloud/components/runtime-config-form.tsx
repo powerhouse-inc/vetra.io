@@ -660,8 +660,7 @@ function buildFormValues(overrides: PHConnectRuntimeConfig): ConnectRuntimeConfi
       basePath: overrides.app?.basePath ?? DEFAULT_CONNECT_CONFIG.app.basePath,
       workflowsEnabled:
         overrides.app?.workflowsEnabled ?? DEFAULT_CONNECT_CONFIG.app.workflowsEnabled,
-      requireSignIn:
-        overrides.app?.requireSignIn ?? DEFAULT_CONNECT_CONFIG.app.requireSignIn,
+      requireSignIn: overrides.app?.requireSignIn ?? DEFAULT_CONNECT_CONFIG.app.requireSignIn,
     },
     packages: {
       externalEnabled:

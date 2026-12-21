@@ -13,12 +13,12 @@ import {
 */
 describe('connect.app.requireSignIn in the runtime config', () => {
   it('the form schema takes it as a boolean and nothing else', () => {
-    expect(
-      connectRuntimeConfigSchema.safeParse({ app: { requireSignIn: true } }).success,
-    ).toBe(true)
-    expect(
-      connectRuntimeConfigSchema.safeParse({ app: { requireSignIn: 'yes' } }).success,
-    ).toBe(false)
+    expect(connectRuntimeConfigSchema.safeParse({ app: { requireSignIn: true } }).success).toBe(
+      true,
+    )
+    expect(connectRuntimeConfigSchema.safeParse({ app: { requireSignIn: 'yes' } }).success).toBe(
+      false,
+    )
   })
 
   it('the JSON view knows it as a boolean', () => {
