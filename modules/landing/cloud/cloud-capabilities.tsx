@@ -38,6 +38,7 @@ const ADDONS = [
   { name: 'docling', body: 'PDFs and scans into structured data', included: false },
   { name: 'paperless', body: 'A searchable archive for incoming documents', included: false },
   { name: 'speckle', body: '3D and building data, linked to your models', included: false },
+  { name: 'voice', body: 'Voice rooms for Power Chat, on a server of your own', included: false },
 ]
 
 export function CloudCapabilities() {

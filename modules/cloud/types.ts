@@ -1,5 +1,5 @@
 export type CloudEnvironmentServiceType =
-  'CONNECT' | 'SWITCHBOARD' | 'FUSION' | 'CLINT' | 'DOCLING' | 'PAPERLESS' | 'SPECKLE'
+  'CONNECT' | 'SWITCHBOARD' | 'FUSION' | 'CLINT' | 'DOCLING' | 'PAPERLESS' | 'SPECKLE' | 'LIVEKIT'
 
 export type ServiceStatus = 'ACTIVE' | 'SUSPENDED' | 'PROVISIONING' | 'BILLING_ISSUE'
 
@@ -232,7 +232,7 @@ export type ArgoHealthStatus = 'HEALTHY' | 'DEGRADED' | 'PROGRESSING' | 'MISSING
 export type PodPhase = 'RUNNING' | 'PENDING' | 'SUCCEEDED' | 'FAILED' | 'UNKNOWN'
 export type EventType = 'NORMAL' | 'WARNING'
 export type TenantService =
-  'CONNECT' | 'SWITCHBOARD' | 'CLINT' | 'FUSION' | 'DOCLING' | 'PAPERLESS' | 'SPECKLE'
+  'CONNECT' | 'SWITCHBOARD' | 'CLINT' | 'FUSION' | 'DOCLING' | 'PAPERLESS' | 'SPECKLE' | 'LIVEKIT'
 export type MetricRange =
   'ONE_MIN' | 'FIVE_MIN' | 'FIFTEEN_MIN' | 'ONE_HOUR' | 'SIX_HOURS' | 'TWENTY_FOUR_HOURS'
 
