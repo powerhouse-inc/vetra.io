@@ -17,6 +17,7 @@ export const SERVICE_TYPES = [
   { value: 'DOCLING', label: 'Docling — document parsing' },
   { value: 'PAPERLESS', label: 'Paperless — document archive' },
   { value: 'SPECKLE', label: 'Speckle — 3D models' },
+  { value: 'LIVEKIT', label: 'LiveKit — voice rooms' },
   { value: 'CLINT', label: 'Clint — not available yet' },
 ] as const
 

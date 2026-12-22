@@ -5,7 +5,7 @@ import { useCallback } from 'react'
 import type { AddonControl } from '../lib/addons'
 import type { CloudEnvironmentService } from '../types'
 
-type ServiceAddonType = 'DOCLING' | 'PAPERLESS' | 'SPECKLE'
+type ServiceAddonType = 'DOCLING' | 'PAPERLESS' | 'SPECKLE' | 'LIVEKIT'
 
 type Params = {
   services: CloudEnvironmentService[] | undefined

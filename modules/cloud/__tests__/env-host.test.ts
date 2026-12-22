@@ -108,6 +108,7 @@ describe('effectiveApexType — non-routable add-ons', () => {
   it('an add-on alone never claims the apex', () => {
     expect(effectiveApexType([svc('DOCLING')], null)).toBeNull()
     expect(effectiveApexType([svc('SPECKLE')], null)).toBeNull()
+    expect(effectiveApexType([svc('LIVEKIT')], null)).toBeNull()
   })
   it('SPECKLE does not take the apex away from a lone CLINT studio', () => {
     const s = [svc('CLINT'), svc('SPECKLE')]

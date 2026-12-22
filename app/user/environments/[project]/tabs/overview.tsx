@@ -2,6 +2,7 @@
 
 import { useCanEditEnvironment } from '@/modules/cloud/hooks/use-environment-org'
 import {
+  AudioLines,
   ShieldCheck,
   ShieldOff,
   Bot,
@@ -109,6 +110,7 @@ const SERVICE_LABELS: Record<CloudEnvironmentServiceType, string> = {
   DOCLING: 'Document Conversion',
   PAPERLESS: 'Document Archive',
   SPECKLE: '3D Models',
+  LIVEKIT: 'LiveKit',
 }
 
 const SERVICE_ICONS: Record<
@@ -122,6 +124,7 @@ const SERVICE_ICONS: Record<
   DOCLING: FileText,
   PAPERLESS: Archive,
   SPECKLE: Box,
+  LIVEKIT: AudioLines,
 }
 
 /** Label for one custom-domain check (DNS or TLS) — see the Domain card. */
@@ -737,6 +740,7 @@ export function OverviewTab({
     DOCLING: 'docling',
     PAPERLESS: 'paperless',
     SPECKLE: 'speckle',
+    LIVEKIT: 'voice',
   }
 
   const getServiceEnabled = (type: CloudEnvironmentServiceType) =>

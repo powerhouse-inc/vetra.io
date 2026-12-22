@@ -45,6 +45,7 @@ import {
   DOCLING_PREFIX,
   PAPERLESS_PREFIX,
   SPECKLE_PREFIX,
+  VOICE_PREFIX,
   type AddonConfigStore,
   type AddonControl,
   type AddonId,
@@ -289,6 +290,13 @@ function EnvironmentDetail({ documentId }: { documentId: string }) {
         ? `https://${resolveGenericHost(subdomain, SPECKLE_PREFIX, false, baseDomain)}`
         : undefined,
       hrefLabel: 'Open Speckle',
+    }),
+    voice: useServiceAddon({
+      services: state?.services,
+      type: 'LIVEKIT',
+      prefix: VOICE_PREFIX,
+      enableService,
+      disableService,
     }),
     workflows: useWorkflowsAddon({
       tenantId,

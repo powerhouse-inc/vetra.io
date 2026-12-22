@@ -1,4 +1,4 @@
-import { Archive, Box, FileText, Workflow } from 'lucide-react'
+import { Archive, AudioLines, Box, FileText, Workflow } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 import type { ConfigEntryType } from '../config/types'
@@ -20,8 +20,9 @@ export type AddonConfigField = {
 export const DOCLING_PREFIX = 'docling'
 export const PAPERLESS_PREFIX = 'paperless'
 export const SPECKLE_PREFIX = 'speckle'
+export const VOICE_PREFIX = 'voice'
 
-export type AddonId = 'docling' | 'paperless' | 'speckle' | 'workflows'
+export type AddonId = 'docling' | 'paperless' | 'speckle' | 'voice' | 'workflows'
 
 export type AddonDefinition = {
   id: AddonId
@@ -81,6 +82,16 @@ export const SPECKLE_ADDON: AddonDefinition = {
   icon: Box,
   description:
     'Runs a private Speckle server (~2 GiB) for CAD connectors (Archicad, Revit, Rhino) and installs the Speckle package so models sync into your drive. Sign in with your Renown account.',
+  config: [],
+}
+
+export const VOICE_ADDON: AddonDefinition = {
+  id: 'voice',
+  label: 'LiveKit',
+  icon: AudioLines,
+  description:
+    'Runs a private LiveKit server for the voice rooms of Power Chat, up to 50 people in each. Reserves ~128 MiB of memory. Turning it off ends running calls.',
+  note: 'Needs Power Chat 1.6.0 or later in this environment.',
   config: [],
 }
 
@@ -164,6 +175,7 @@ export const ADDONS: readonly AddonDefinition[] = [
   DOCLING_ADDON,
   PAPERLESS_ADDON,
   SPECKLE_ADDON,
+  VOICE_ADDON,
   WORKFLOWS_ADDON,
 ]
 

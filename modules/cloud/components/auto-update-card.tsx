@@ -56,6 +56,7 @@ const SERVICE_LABELS: Record<TenantService, string> = {
   DOCLING: 'Document Conversion',
   PAPERLESS: 'Document Archive',
   SPECKLE: '3D Models',
+  LIVEKIT: 'LiveKit',
 }
 
 type AutoUpdateCardProps = {
