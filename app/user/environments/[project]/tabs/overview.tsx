@@ -3,6 +3,7 @@
 import { useCanEditEnvironment } from '@/modules/cloud/hooks/use-environment-org'
 import {
   AudioLines,
+  CircleDot,
   ShieldCheck,
   ShieldOff,
   Bot,
@@ -111,6 +112,7 @@ const SERVICE_LABELS: Record<CloudEnvironmentServiceType, string> = {
   PAPERLESS: 'Document Archive',
   SPECKLE: '3D Models',
   LIVEKIT: 'LiveKit',
+  LIVEKIT_RECORDING: 'LiveKit Recording',
 }
 
 const SERVICE_ICONS: Record<
@@ -125,6 +127,7 @@ const SERVICE_ICONS: Record<
   PAPERLESS: Archive,
   SPECKLE: Box,
   LIVEKIT: AudioLines,
+  LIVEKIT_RECORDING: CircleDot,
 }
 
 /** Label for one custom-domain check (DNS or TLS) — see the Domain card. */
@@ -741,6 +744,7 @@ export function OverviewTab({
     PAPERLESS: 'paperless',
     SPECKLE: 'speckle',
     LIVEKIT: 'voice',
+    LIVEKIT_RECORDING: 'voice-recording',
   }
 
   const getServiceEnabled = (type: CloudEnvironmentServiceType) =>

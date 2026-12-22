@@ -22,6 +22,7 @@ const addonsFrom = (o: Overrides['addons'] = {}): Record<AddonId, AddonControl> 
   paperless: control(o.paperless),
   speckle: control(o.speckle),
   voice: control(o.voice),
+  voiceRecording: control(o.voiceRecording),
   workflows: control(o.workflows),
 })
 
@@ -38,7 +39,8 @@ const cases = [
   { id: 'docling' as const, name: /toggle document conversion/i },
   { id: 'paperless' as const, name: /toggle document archive/i },
   { id: 'speckle' as const, name: /toggle 3d models \(speckle\)/i },
-  { id: 'voice' as const, name: /toggle livekit/i },
+  { id: 'voice' as const, name: /toggle livekit$/i },
+  { id: 'voiceRecording' as const, name: /toggle livekit recording/i },
   { id: 'workflows' as const, name: /toggle workflows/i },
 ]
 

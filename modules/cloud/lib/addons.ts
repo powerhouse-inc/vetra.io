@@ -1,4 +1,4 @@
-import { Archive, AudioLines, Box, FileText, Workflow } from 'lucide-react'
+import { Archive, AudioLines, Box, CircleDot, FileText, Workflow } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 import type { ConfigEntryType } from '../config/types'
@@ -21,8 +21,9 @@ export const DOCLING_PREFIX = 'docling'
 export const PAPERLESS_PREFIX = 'paperless'
 export const SPECKLE_PREFIX = 'speckle'
 export const VOICE_PREFIX = 'voice'
+export const VOICE_RECORDING_PREFIX = 'voice-recording'
 
-export type AddonId = 'docling' | 'paperless' | 'speckle' | 'voice' | 'workflows'
+export type AddonId = 'docling' | 'paperless' | 'speckle' | 'voice' | 'voiceRecording' | 'workflows'
 
 export type AddonDefinition = {
   id: AddonId
@@ -93,6 +94,31 @@ export const VOICE_ADDON: AddonDefinition = {
     'Runs a private LiveKit server for the voice rooms of Power Chat, up to 50 people in each. Reserves ~128 MiB of memory. Turning it off ends running calls.',
   note: 'Needs Power Chat 1.6.0 or later in this environment.',
   config: [],
+}
+
+export const VOICE_RECORDING_ADDON: AddonDefinition = {
+  id: 'voiceRecording',
+  label: 'LiveKit Recording',
+  icon: CircleDot,
+  description:
+    'Lets people record calls in Power Chat and read afterwards who said what. Only who agrees is recorded. The sound stays in this environment (10 GiB of disk, ~200 MiB of memory) and is sent to OpenRouter to be written down. Turning it on or off interrupts running calls; turning it off deletes all recorded sound.',
+  note: 'Needs LiveKit and Power Chat 1.11.0 or later in this environment. Check what the law where you are asks for before you record people.',
+  config: [
+    {
+      name: 'TRANSCRIPTION_API_KEY',
+      type: 'secret',
+      title: 'OpenRouter key',
+      description:
+        'Pays for writing calls down, about $0.09 for an hour of speech. Set a spending limit on it at OpenRouter. A Vetra Studio environment has a key of its own and needs none here; one set here is used instead, which keeps calls out of the Studio budget.',
+    },
+    {
+      name: 'RECORDING_KEEP_DAYS',
+      type: 'var',
+      title: 'Days to keep the sound',
+      description: 'After so many days, 1 to 365, recorded sound is deleted. The text stays.',
+      default: '30',
+    },
+  ],
 }
 
 export const WORKFLOWS_ADDON: AddonDefinition = {
@@ -176,6 +202,7 @@ export const ADDONS: readonly AddonDefinition[] = [
   PAPERLESS_ADDON,
   SPECKLE_ADDON,
   VOICE_ADDON,
+  VOICE_RECORDING_ADDON,
   WORKFLOWS_ADDON,
 ]
 
