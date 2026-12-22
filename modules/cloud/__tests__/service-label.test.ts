@@ -8,7 +8,7 @@ describe('service labels for the Visit menu', () => {
     expect(serviceInstanceLabel({ type: 'SWITCHBOARD', prefix: 'switchboard' })).toBe('Switchboard')
     expect(serviceInstanceLabel({ type: 'FUSION', prefix: 'fusion' })).toBe('Fusion')
     expect(serviceInstanceLabel({ type: 'SPECKLE', prefix: 'speckle' })).toBe('3D Models')
-    expect(serviceInstanceLabel({ type: 'LIVEKIT', prefix: 'voice' })).toBe('Voice Rooms')
+    expect(serviceInstanceLabel({ type: 'LIVEKIT', prefix: 'voice' })).toBe('LiveKit')
     expect(isVisitableService({ type: 'LIVEKIT' })).toBe(false)
   })
 

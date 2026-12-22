@@ -87,10 +87,10 @@ export const SPECKLE_ADDON: AddonDefinition = {
 
 export const VOICE_ADDON: AddonDefinition = {
   id: 'voice',
-  label: 'Voice Rooms',
+  label: 'LiveKit',
   icon: AudioLines,
   description:
-    'Runs a private LiveKit server, so people can talk in the voice channels of Power Chat, up to 50 in a room. Reserves ~128 MiB of memory. Turning it off ends running calls.',
+    'Runs a private LiveKit server for the voice rooms of Power Chat, up to 50 people in each. Reserves ~128 MiB of memory. Turning it off ends running calls.',
   note: 'Needs Power Chat 1.6.0 or later in this environment.',
   config: [],
 }

@@ -8,12 +8,12 @@ const LABELS: Record<CloudEnvironmentServiceType, string> = {
   DOCLING: 'Document Conversion',
   PAPERLESS: 'Document Archive',
   SPECKLE: '3D Models',
-  LIVEKIT: 'Voice Rooms',
+  LIVEKIT: 'LiveKit',
 }
 
 /**
  * Service types that answer on a host a user can open in the browser.
- * Document Conversion and Document Archive have no ingress; Voice Rooms has one,
+ * Document Conversion and Document Archive have no ingress; LiveKit has one,
  * but nothing to look at.
  */
 const VISITABLE_TYPES: ReadonlySet<string> = new Set([

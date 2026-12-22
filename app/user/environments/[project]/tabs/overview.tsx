@@ -110,7 +110,7 @@ const SERVICE_LABELS: Record<CloudEnvironmentServiceType, string> = {
   DOCLING: 'Document Conversion',
   PAPERLESS: 'Document Archive',
   SPECKLE: '3D Models',
-  LIVEKIT: 'Voice Rooms',
+  LIVEKIT: 'LiveKit',
 }
 
 const SERVICE_ICONS: Record<
