@@ -46,6 +46,7 @@ import {
   PAPERLESS_PREFIX,
   SPECKLE_PREFIX,
   VOICE_PREFIX,
+  VOICE_RECORDING_PREFIX,
   type AddonConfigStore,
   type AddonControl,
   type AddonId,
@@ -297,6 +298,16 @@ function EnvironmentDetail({ documentId }: { documentId: string }) {
       prefix: VOICE_PREFIX,
       enableService,
       disableService,
+    }),
+    voiceRecording: useServiceAddon({
+      services: state?.services,
+      type: 'LIVEKIT_RECORDING',
+      prefix: VOICE_RECORDING_PREFIX,
+      enableService,
+      disableService,
+      blocked: state?.services.some((s) => s.type === 'LIVEKIT' && s.enabled)
+        ? undefined
+        : 'Turn on LiveKit first.',
     }),
     workflows: useWorkflowsAddon({
       tenantId,

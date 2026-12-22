@@ -43,6 +43,7 @@ const SERVICE_LABELS: Record<TenantService, string> = {
   PAPERLESS: 'Document Archive',
   SPECKLE: '3D Models',
   LIVEKIT: 'LiveKit',
+  LIVEKIT_RECORDING: 'LiveKit Recording',
 }
 
 type Props = {
