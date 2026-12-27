@@ -8,6 +8,12 @@ describe('service labels for the Visit menu', () => {
     expect(serviceInstanceLabel({ type: 'SWITCHBOARD', prefix: 'switchboard' })).toBe('Switchboard')
     expect(serviceInstanceLabel({ type: 'FUSION', prefix: 'fusion' })).toBe('Fusion')
     expect(serviceInstanceLabel({ type: 'SPECKLE', prefix: 'speckle' })).toBe('3D Models')
+    expect(serviceInstanceLabel({ type: 'LIVEKIT', prefix: 'voice' })).toBe('LiveKit')
+    expect(isVisitableService({ type: 'LIVEKIT' })).toBe(false)
+    expect(serviceInstanceLabel({ type: 'LIVEKIT_RECORDING', prefix: 'voice-recording' })).toBe(
+      'LiveKit Recording',
+    )
+    expect(isVisitableService({ type: 'LIVEKIT_RECORDING' })).toBe(false)
   })
 
   it('tells agents apart by prefix', () => {
