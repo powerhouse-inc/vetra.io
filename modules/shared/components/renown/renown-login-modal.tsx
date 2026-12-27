@@ -30,7 +30,7 @@ export function RenownLoginModal() {
   // than on a fixed one. `null` is the no-methods "Continue with Renown" button.
   const [active, setActive] = useState<LoginMethod | null>()
 
-  // Trigger the method's adapter; its own modal (Privy, RainbowKit) opens on top.
+  // Trigger the method's adapter; its own modal (Privy, the wallet picker) opens on top.
   const startLogin = (method?: LoginMethod) => {
     setActive(method ?? null)
     // Stored by WalletSwitchGuard once the sign-in succeeds: it only follows the

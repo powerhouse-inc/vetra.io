@@ -73,10 +73,6 @@ export default async function RootLayout({
                 process.env.RENOWN_SWITCHBOARD_URL ||
                 process.env.NEXT_PUBLIC_RENOWN_SWITCHBOARD_URL ||
                 '',
-              NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID:
-                process.env.WALLETCONNECT_PROJECT_ID ||
-                process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID ||
-                '',
               NEXT_PUBLIC_INFURA_PROJECT_ID:
                 process.env.INFURA_PROJECT_ID || process.env.NEXT_PUBLIC_INFURA_PROJECT_ID || '',
               NEXT_PUBLIC_PRIVY_APP_ID:
