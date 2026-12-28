@@ -2,7 +2,10 @@ import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.fn() } }))
+const renown = { getBearerToken: vi.fn() }
+vi.mock('@powerhousedao/reactor-browser', () => ({ useRenown: () => renown }))
 vi.mock('@/modules/cloud/graphql', () => ({
+  getAuthToken: vi.fn().mockResolvedValue('tok'),
   fetchLatestRelease: vi.fn().mockResolvedValue(null),
   fetchEnvironmentReleaseHistory: vi.fn().mockResolvedValue([
     {
@@ -19,6 +22,7 @@ vi.mock('@/modules/cloud/graphql', () => ({
   ]),
 }))
 
+import { fetchEnvironmentReleaseHistory } from '@/modules/cloud/graphql'
 import { AutoUpdateCard } from '@/modules/cloud/components/auto-update-card'
 import type { CloudEnvironment } from '@/modules/cloud/types'
 
@@ -39,6 +43,21 @@ const environment = {
 
 describe('AutoUpdateCard rollback', () => {
   beforeEach(() => cleanup())
+
+  it('asks for the history as the signed-in user', async () => {
+    await act(async () => {
+      await Promise.resolve()
+      render(
+        <AutoUpdateCard
+          environment={environment}
+          onChangeChannel={vi.fn()}
+          onUpdateNow={vi.fn()}
+          onRollback={vi.fn()}
+        />,
+      )
+    })
+    expect(fetchEnvironmentReleaseHistory).toHaveBeenLastCalledWith('env-1', 10, 'tok')
+  })
 
   it('asks for confirmation before rolling back', async () => {
     const onRollback = vi.fn().mockResolvedValue(['CONNECT'])
