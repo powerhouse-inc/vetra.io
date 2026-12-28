@@ -77,6 +77,20 @@ export type ConnectSentry = {
   tracing?: boolean
 }
 
+/**
+ * The reactor's own permission checks. They have to be the same on the
+ * Switchboard (`REACTOR_DOCUMENT_DECISIONS`, `REACTOR_AUTH_*`), and each needs
+ * the one before it.
+ */
+export type ConnectReactor = {
+  featureFlags?: {
+    documentDecisions?: boolean
+    authEnforcement?: boolean
+    authGroups?: boolean
+    authConditions?: boolean
+  }
+}
+
 export type PHConnectRuntimeConfig = {
   branding?: ConnectBranding
   app?: ConnectApp
@@ -84,6 +98,8 @@ export type PHConnectRuntimeConfig = {
   drives?: ConnectDrives
   renown?: ConnectRenown
   sentry?: ConnectSentry
+  /** Only in the JSON view. */
+  reactor?: ConnectReactor
 }
 
 /**

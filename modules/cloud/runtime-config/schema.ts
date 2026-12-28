@@ -92,6 +92,20 @@ export const sentrySchema = z
   })
   .strict()
 
+export const reactorSchema = z
+  .object({
+    featureFlags: z
+      .object({
+        documentDecisions: z.boolean().optional(),
+        authEnforcement: z.boolean().optional(),
+        authGroups: z.boolean().optional(),
+        authConditions: z.boolean().optional(),
+      })
+      .strict()
+      .optional(),
+  })
+  .strict()
+
 export const connectRuntimeConfigSchema = z
   .object({
     branding: brandingSchema.optional(),
@@ -100,6 +114,7 @@ export const connectRuntimeConfigSchema = z
     drives: drivesSchema.optional(),
     renown: renownSchema.optional(),
     sentry: sentrySchema.optional(),
+    reactor: reactorSchema.optional(),
   })
   .strict()
 
@@ -198,6 +213,22 @@ export const connectRuntimeConfigJsonSchema = {
         url: { type: 'string' },
         networkId: { type: 'string' },
         chainId: { type: 'number' },
+      },
+    },
+    reactor: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        featureFlags: {
+          type: 'object',
+          additionalProperties: false,
+          properties: {
+            documentDecisions: { type: 'boolean' },
+            authEnforcement: { type: 'boolean' },
+            authGroups: { type: 'boolean' },
+            authConditions: { type: 'boolean' },
+          },
+        },
       },
     },
     sentry: {

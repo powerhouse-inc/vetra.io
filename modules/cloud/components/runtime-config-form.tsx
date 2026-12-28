@@ -648,7 +648,7 @@ function SelectField({
  * `effective` (defaults + overrides) so every field has a value; we keep
  * the raw `overrides` separately to compute the "default vs override" cue.
  */
-function buildFormValues(overrides: PHConnectRuntimeConfig): ConnectRuntimeConfigFormValues {
+export function buildFormValues(overrides: PHConnectRuntimeConfig): ConnectRuntimeConfigFormValues {
   return {
     branding: {
       appName: overrides.branding?.appName ?? DEFAULT_CONNECT_CONFIG.branding.appName,
@@ -700,6 +700,8 @@ function buildFormValues(overrides: PHConnectRuntimeConfig): ConnectRuntimeConfi
       networkId: overrides.renown?.networkId ?? DEFAULT_CONNECT_CONFIG.renown.networkId,
       chainId: overrides.renown?.chainId ?? DEFAULT_CONNECT_CONFIG.renown.chainId,
     },
+    // No field shows it: it is set in the JSON view, and has to survive here.
+    reactor: overrides.reactor,
   }
 }
 
@@ -707,7 +709,7 @@ function buildFormValues(overrides: PHConnectRuntimeConfig): ConnectRuntimeConfi
  * Convert RHF form values back to a sparse `overrides` object — fields that
  * equal the default are stripped so we don't write trivial overrides.
  */
-function pruneToOverrides(values: ConnectRuntimeConfigFormValues): PHConnectRuntimeConfig {
+export function pruneToOverrides(values: ConnectRuntimeConfigFormValues): PHConnectRuntimeConfig {
   const out: PHConnectRuntimeConfig = {}
 
   const branding: PHConnectRuntimeConfig['branding'] = {}
@@ -809,6 +811,8 @@ function pruneToOverrides(values: ConnectRuntimeConfigFormValues): PHConnectRunt
     renown.chainId = values.renown.chainId
   }
   if (Object.keys(renown).length > 0) out.renown = renown
+
+  if (values.reactor !== undefined) out.reactor = values.reactor
 
   return out
 }
