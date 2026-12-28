@@ -1,7 +1,8 @@
 'use client'
 
+import { useRenown } from '@powerhousedao/reactor-browser'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { fetchClintRuntimeEndpointsByEnv } from '../graphql'
+import { fetchClintRuntimeEndpointsByEnv, getAuthToken } from '../graphql'
 import type { ClintRuntimeEndpointsForPrefix } from '../types'
 
 /**
@@ -23,6 +24,7 @@ export function useClintRuntimeEndpoints(
 } {
   const [groups, setGroups] = useState<ClintRuntimeEndpointsForPrefix[]>([])
   const [isLoading, setIsLoading] = useState(true)
+  const renown = useRenown()
   const subdomainRef = useRef(subdomain)
   useLayoutEffect(() => {
     subdomainRef.current = subdomain
@@ -34,7 +36,8 @@ export function useClintRuntimeEndpoints(
       const sd = subdomainRef.current
       if (!sd || !documentId) return
       try {
-        const result = await fetchClintRuntimeEndpointsByEnv(sd, documentId, null)
+        const token = await getAuthToken(renown)
+        const result = await fetchClintRuntimeEndpointsByEnv(sd, documentId, token)
         if (!cancelled) {
           setGroups(result)
         }
@@ -51,7 +54,7 @@ export function useClintRuntimeEndpoints(
       cancelled = true
       clearInterval(interval)
     }
-  }, [documentId])
+  }, [documentId, renown])
 
   const byPrefix = Object.fromEntries(groups.map((g) => [g.prefix, g]))
   return { byPrefix, isLoading }
