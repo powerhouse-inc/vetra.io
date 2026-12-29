@@ -83,16 +83,12 @@ export async function pullUnknownEnvironment<T>(
   }
 }
 
-/** Create a controller for a new (not-yet-persisted) environment document. */
-export function createNewEnvironmentController(options: {
-  parentIdentifier: string
-  signer: ISigner
-}) {
+/** Create a controller for a new (not-yet-persisted) environment document, under no drive. */
+export function createNewEnvironmentController(options: { signer: ISigner }) {
   const inner = new VetraCloudEnvironmentController()
   return RemoteDocumentController.from(inner, {
     client,
     mode: 'batch',
-    parentIdentifier: options.parentIdentifier,
     signer: options.signer,
   })
 }

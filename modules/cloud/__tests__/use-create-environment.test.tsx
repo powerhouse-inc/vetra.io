@@ -71,6 +71,8 @@ describe('useCreateEnvironment', () => {
       })
     })
 
+    // On its own, under no drive.
+    expect(createNewEnvironmentController).toHaveBeenCalledWith({ signer: fakeSigner })
     expect(setOwner).toHaveBeenCalledWith({ address: '0xMe' })
     expect(setLabel).toHaveBeenCalledWith({ label: 'env-1' })
     expect(initialize).toHaveBeenCalledWith({
