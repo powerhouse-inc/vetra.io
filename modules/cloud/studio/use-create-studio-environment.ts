@@ -2,7 +2,6 @@
 
 import { useCallback } from 'react'
 import { useRenown } from '@powerhousedao/reactor-browser'
-import { DRIVE_ID } from '@/modules/cloud/client'
 import { createNewEnvironmentController } from '@/modules/cloud/controller'
 import { useCanSign } from '@/modules/cloud/hooks/use-can-sign'
 import { applyConfigChanges, type ConfigChange } from '@/modules/cloud/config/apply'
@@ -63,7 +62,7 @@ export function useCreateStudioEnvironment() {
     const subdomain = generateSubdomain(crypto.randomUUID())
     // Per-deployment registry (prod → registry.vetra.io, staging → dev).
     const registry = studioRegistry()
-    const controller = createNewEnvironmentController({ parentIdentifier: DRIVE_ID, signer })
+    const controller = createNewEnvironmentController({ signer })
     controller.setOwner({ address: ownerAddress })
     controller.setLabel({ label: STUDIO_ENV_LABEL })
     controller.initialize({
