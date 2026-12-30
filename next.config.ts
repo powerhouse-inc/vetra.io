@@ -21,22 +21,8 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_BUILD_ID: process.env.NEXT_PUBLIC_BUILD_ID ?? pkg.version,
   },
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'euc.li',
-      },
-      {
-        protocol: 'https',
-        hostname: '*.ipfs.w3s.link',
-      },
-      {
-        protocol: 'https',
-        hostname: 'ipfs.io',
-      },
-    ],
-  },
+  // The website shows images as they are: no resizing on the server.
+  images: { unoptimized: true },
   experimental: {
     externalDir: true,
   },
