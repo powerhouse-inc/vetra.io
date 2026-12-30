@@ -96,6 +96,8 @@ describe('useCreateStudioEnvironment', () => {
       packageName: STUDIO_AGENT_PACKAGE,
       version: STUDIO_AGENT_VERSION,
     })
+    // On its own, under no drive.
+    expect(createNewEnvironmentController).toHaveBeenCalledWith({ signer: expect.anything() })
     expect(provisionStudioLlm).toHaveBeenCalledWith(TENANT, 'tok')
     expect(applyConfigChanges).toHaveBeenCalledOnce()
     const changes = vi.mocked(applyConfigChanges).mock.calls[0][1]

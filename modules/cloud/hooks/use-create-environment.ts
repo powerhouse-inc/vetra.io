@@ -2,7 +2,7 @@
 
 import { useCallback } from 'react'
 import { track } from '@/modules/shared/lib/track'
-import { DRIVE_ID, resolveAuthToken } from '../client'
+import { resolveAuthToken } from '../client'
 import { createNewEnvironmentController } from '../controller'
 import { handOverToOrg } from '../org-sync'
 import { useCanSign } from './use-can-sign'
@@ -39,10 +39,7 @@ export function useCreateEnvironment() {
       if (!ownerAddress) {
         throw new Error('Signer has no user address — cannot claim ownership')
       }
-      const controller = createNewEnvironmentController({
-        parentIdentifier: DRIVE_ID,
-        signer,
-      })
+      const controller = createNewEnvironmentController({ signer })
       // Claim ownership FIRST — every subsequent action (setLabel, initialize,
       // enableService) is owner-gated, so ownership must exist before they
       // reach the reducer. The signer's own address is used; the reducer
