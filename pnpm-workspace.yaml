@@ -13,6 +13,8 @@ overrides:
   # RainbowKit -> cuer@0.0.3 asks for `qr: "~0"`, so it floats to 0.6, whose API
   # change breaks the WalletConnect QR modal. Hold the last working line.
   'qr@>=0.6': 0.5.5
+  # Next.js resizes images with it; the versions before have known holes.
+  sharp: 0.35.5
 
 allowBuilds:
   '@apollo/protobufjs': true
