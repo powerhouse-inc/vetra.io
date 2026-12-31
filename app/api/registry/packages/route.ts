@@ -1,6 +1,7 @@
 import { recommendedNames } from '../../../packages/lib/recommended'
 import { listPackages, npmName } from '../../../packages/lib/registry'
 import { type NextRequest, NextResponse } from 'next/server'
+import { ownRegistry } from '@/modules/cloud/registry/own-registry'
 
 export const dynamic = 'force-dynamic'
 
@@ -16,17 +17,17 @@ type RegistryPackage = {
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url)
-    const registryUrl = searchParams.get('registry')
+    const registryUrl = ownRegistry(searchParams.get('registry'))
     const search = searchParams.get('search') ?? ''
     const onlyRecommended = searchParams.get('recommended') === 'true'
 
     if (!registryUrl) {
-      return NextResponse.json({ error: 'registry parameter is required' }, { status: 400 })
+      return NextResponse.json({ error: 'a registry of ours is required' }, { status: 400 })
     }
 
     const { items } = await listPackages(
       { search, names: onlyRecommended ? [...recommendedNames()] : null, limit: LIMIT },
-      { registryUrl: registryUrl.replace(/\/+$/, ''), init: { next: { revalidate: 30 } } },
+      { registryUrl, init: { redirect: 'error', next: { revalidate: 30 } } },
     )
     return NextResponse.json(
       items.map((p): RegistryPackage => ({
