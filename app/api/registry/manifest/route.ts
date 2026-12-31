@@ -1,25 +1,26 @@
 import { type NextRequest, NextResponse } from 'next/server'
 import { withoutManagedConfig } from '@/modules/cloud/config/managed'
+import { isPackageName, isVersionOrTag, ownRegistry } from '@/modules/cloud/registry/own-registry'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url)
-    const registryUrl = searchParams.get('registry')
+    const registryUrl = ownRegistry(searchParams.get('registry'))
     const packageName = searchParams.get('package')
     const version = searchParams.get('version')
 
-    if (!registryUrl || !packageName) {
+    if (!registryUrl || !isPackageName(packageName) || (version && !isVersionOrTag(version))) {
       return NextResponse.json(
-        { error: 'registry and package parameters are required' },
+        { error: 'a registry of ours and a package name are required' },
         { status: 400 },
       )
     }
 
     const spec = version ? `${packageName}@${version}` : packageName
     const cdnUrl = new URL(`/-/cdn/${spec}/powerhouse.manifest.json`, registryUrl)
-    const res = await fetch(cdnUrl.toString(), { next: { revalidate: 30 } })
+    const res = await fetch(cdnUrl.toString(), { redirect: 'error', next: { revalidate: 30 } })
 
     if (res.status === 404) {
       return NextResponse.json({ error: 'Manifest not found' }, { status: 404 })
