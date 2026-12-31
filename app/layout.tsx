@@ -93,6 +93,10 @@ export default async function RootLayout({
                 process.env.STUDIO_APPS_ENABLED ||
                 process.env.NEXT_PUBLIC_STUDIO_APPS_ENABLED ||
                 '',
+              NEXT_PUBLIC_STUDIO_WORKER_ENVIRONMENTS:
+                process.env.STUDIO_WORKER_ENVIRONMENTS ||
+                process.env.NEXT_PUBLIC_STUDIO_WORKER_ENVIRONMENTS ||
+                '',
             })}`,
           }}
         />

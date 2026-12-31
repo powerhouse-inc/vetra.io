@@ -56,7 +56,8 @@ export function AddonsSection({ environmentStatus, addons, configStore }: Props)
       </div>
 
       {ADDONS.map((addon) => {
-        const { enabled, unavailable, toggle, href, hrefLabel } = addons[addon.id]
+        const { enabled, hidden, unavailable, toggle, href, hrefLabel } = addons[addon.id]
+        if (hidden) return null
         return (
           <AddonRow
             key={addon.id}

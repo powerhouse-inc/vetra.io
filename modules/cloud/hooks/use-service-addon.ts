@@ -5,7 +5,8 @@ import { useCallback } from 'react'
 import type { AddonControl } from '../lib/addons'
 import type { CloudEnvironmentService } from '../types'
 
-type ServiceAddonType = 'DOCLING' | 'PAPERLESS' | 'SPECKLE' | 'LIVEKIT' | 'LIVEKIT_RECORDING'
+type ServiceAddonType =
+  'DOCLING' | 'PAPERLESS' | 'SPECKLE' | 'LIVEKIT' | 'LIVEKIT_RECORDING' | 'STUDIO_WORKER'
 
 type Params = {
   services: CloudEnvironmentService[] | undefined
@@ -18,6 +19,8 @@ type Params = {
   hrefLabel?: string
   /** Why it can't be switched on now; switching it off always works. */
   blocked?: string
+  /** Not offered to this environment. */
+  hidden?: boolean
 }
 
 // An add-on that is a plain on/off service in the env document: no version,
@@ -31,6 +34,7 @@ export function useServiceAddon({
   href,
   hrefLabel,
   blocked,
+  hidden,
 }: Params): AddonControl {
   const enabled = services?.find((s) => s.type === type)?.enabled ?? false
 
@@ -42,5 +46,5 @@ export function useServiceAddon({
     [type, prefix, enableService, disableService],
   )
 
-  return { enabled, toggle, href, hrefLabel, unavailable: enabled ? undefined : blocked }
+  return { enabled, toggle, href, hrefLabel, unavailable: enabled ? undefined : blocked, hidden }
 }

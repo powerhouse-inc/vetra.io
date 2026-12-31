@@ -45,6 +45,8 @@ import {
   DOCLING_PREFIX,
   PAPERLESS_PREFIX,
   SPECKLE_PREFIX,
+  STUDIO_WORKER_PREFIX,
+  studioWorkerListed,
   VOICE_PREFIX,
   VOICE_RECORDING_PREFIX,
   type AddonConfigStore,
@@ -308,6 +310,14 @@ function EnvironmentDetail({ documentId }: { documentId: string }) {
       blocked: state?.services.some((s) => s.type === 'LIVEKIT' && s.enabled)
         ? undefined
         : 'Turn on LiveKit first.',
+    }),
+    studioWorker: useServiceAddon({
+      services: state?.services,
+      type: 'STUDIO_WORKER',
+      prefix: STUDIO_WORKER_PREFIX,
+      enableService,
+      disableService,
+      hidden: !studioWorkerListed(documentId),
     }),
     workflows: useWorkflowsAddon({
       tenantId,
