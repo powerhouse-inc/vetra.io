@@ -10,12 +10,13 @@ const LABELS: Record<CloudEnvironmentServiceType, string> = {
   SPECKLE: '3D Models',
   LIVEKIT: 'LiveKit',
   LIVEKIT_RECORDING: 'LiveKit Recording',
+  STUDIO_WORKER: 'Studio Worker',
 }
 
 /**
  * Service types that answer on a host a user can open in the browser.
- * Document Conversion and Document Archive have no ingress; LiveKit has one,
- * but nothing to look at.
+ * Document Conversion, Document Archive and Studio Worker have no ingress;
+ * LiveKit has one, but nothing to look at.
  */
 const VISITABLE_TYPES: ReadonlySet<string> = new Set([
   'CONNECT',

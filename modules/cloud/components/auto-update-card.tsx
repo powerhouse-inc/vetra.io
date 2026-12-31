@@ -63,6 +63,7 @@ const SERVICE_LABELS: Record<TenantService, string> = {
   SPECKLE: '3D Models',
   LIVEKIT: 'LiveKit',
   LIVEKIT_RECORDING: 'LiveKit Recording',
+  STUDIO_WORKER: 'Studio Worker',
 }
 
 type AutoUpdateCardProps = {

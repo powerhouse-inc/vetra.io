@@ -23,6 +23,7 @@ const addonsFrom = (o: Overrides['addons'] = {}): Record<AddonId, AddonControl> 
   speckle: control(o.speckle),
   voice: control(o.voice),
   voiceRecording: control(o.voiceRecording),
+  studioWorker: control(o.studioWorker),
   workflows: control(o.workflows),
 })
 
@@ -41,6 +42,7 @@ const cases = [
   { id: 'speckle' as const, name: /toggle 3d models \(speckle\)/i },
   { id: 'voice' as const, name: /toggle livekit$/i },
   { id: 'voiceRecording' as const, name: /toggle livekit recording/i },
+  { id: 'studioWorker' as const, name: /toggle studio worker/i },
   { id: 'workflows' as const, name: /toggle workflows/i },
 ]
 

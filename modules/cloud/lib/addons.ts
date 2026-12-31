@@ -1,8 +1,9 @@
-import { Archive, AudioLines, Box, CircleDot, FileText, Workflow } from 'lucide-react'
+import { Archive, AudioLines, Box, CircleDot, FileText, Hammer, Workflow } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 import type { ConfigEntryType } from '../config/types'
 import type { TenantEnvVar, TenantSecretEntry } from '../graphql'
+import { readEnv } from '@/modules/shared/config/renown'
 import { PH_WORKFLOWS_ENABLED } from './workflows'
 
 /** A tenant env var or secret an add-on reads, with copy for its settings dialog. */
@@ -22,8 +23,10 @@ export const PAPERLESS_PREFIX = 'paperless'
 export const SPECKLE_PREFIX = 'speckle'
 export const VOICE_PREFIX = 'voice'
 export const VOICE_RECORDING_PREFIX = 'voice-recording'
+export const STUDIO_WORKER_PREFIX = 'studio-worker'
 
-export type AddonId = 'docling' | 'paperless' | 'speckle' | 'voice' | 'voiceRecording' | 'workflows'
+export type AddonId =
+  'docling' | 'paperless' | 'speckle' | 'voice' | 'voiceRecording' | 'studioWorker' | 'workflows'
 
 export type AddonDefinition = {
   id: AddonId
@@ -40,6 +43,8 @@ export type AddonDefinition = {
 /** An add-on's current state and its toggle; each add-on has its own hook. */
 export type AddonControl = {
   enabled: boolean
+  /** Not offered to this environment: it gets no row. */
+  hidden?: boolean
   /** Why the switch can't be used right now; renders it disabled. */
   unavailable?: string
   toggle: (enabled: boolean) => Promise<void>
@@ -119,6 +124,26 @@ export const VOICE_RECORDING_ADDON: AddonDefinition = {
       default: '30',
     },
   ],
+}
+
+export const STUDIO_WORKER_ADDON: AddonDefinition = {
+  id: 'studioWorker',
+  label: 'Studio Worker',
+  icon: Hammer,
+  description:
+    'Builds the apps you describe in WorkOS Studio, two at a time, closed off from everything else. Takes up to 9 GB of memory per build and 100 GB of disk. Switching it off keeps the projects.',
+  config: [],
+}
+
+/**
+ * Whether the Studio Worker's row is shown to an environment. Only for looks:
+ * Vetra's Switchboard asks its own list before an environment gets the worker.
+ */
+export function studioWorkerListed(environmentId: string): boolean {
+  const listed = readEnv('NEXT_PUBLIC_STUDIO_WORKER_ENVIRONMENTS')
+    .split(',')
+    .map((id) => id.trim())
+  return environmentId !== '' && listed.includes(environmentId)
 }
 
 export const WORKFLOWS_ADDON: AddonDefinition = {
@@ -203,6 +228,7 @@ export const ADDONS: readonly AddonDefinition[] = [
   SPECKLE_ADDON,
   VOICE_ADDON,
   VOICE_RECORDING_ADDON,
+  STUDIO_WORKER_ADDON,
   WORKFLOWS_ADDON,
 ]
 

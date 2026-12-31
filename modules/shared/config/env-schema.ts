@@ -54,4 +54,9 @@ export const envSchema = z.object({
   // managed GitHub org (VETRA_APPS_MANAGED_*) is configured. Read by
   // studioAppsEnabled().
   NEXT_PUBLIC_STUDIO_APPS_ENABLED: z.string().optional(),
+
+  // Ids of the environments that are offered the "Studio Worker" add-on, with
+  // commas. Unset or empty: none. Vetra's Switchboard keeps its own list
+  // (STUDIO_WORKER_ENVIRONMENTS), which is the one that counts.
+  NEXT_PUBLIC_STUDIO_WORKER_ENVIRONMENTS: z.string().optional(),
 })

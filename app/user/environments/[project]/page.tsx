@@ -51,7 +51,7 @@ import {
   type AddonControl,
   type AddonId,
 } from '@/modules/cloud/lib/addons'
-import { useServiceAddon } from '@/modules/cloud/hooks/use-service-addon'
+import { useServiceAddon, useStudioWorkerAddon } from '@/modules/cloud/hooks/use-service-addon'
 import { useWorkflowsAddon } from '@/modules/cloud/hooks/use-workflows-addon'
 import { DetailPageSkeleton } from '@/modules/shared/components/page-shell'
 import { RequireLogin } from '@/modules/shared/components/renown/require-login'
@@ -308,6 +308,12 @@ function EnvironmentDetail({ documentId }: { documentId: string }) {
       blocked: state?.services.some((s) => s.type === 'LIVEKIT' && s.enabled)
         ? undefined
         : 'Turn on LiveKit first.',
+    }),
+    studioWorker: useStudioWorkerAddon({
+      environmentId: documentId,
+      services: state?.services,
+      enableService,
+      disableService,
     }),
     workflows: useWorkflowsAddon({
       tenantId,

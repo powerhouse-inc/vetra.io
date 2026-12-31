@@ -9,6 +9,7 @@ import {
   Bot,
   Copy,
   Globe,
+  Hammer,
   Server,
   Zap,
   Pencil,
@@ -113,6 +114,7 @@ const SERVICE_LABELS: Record<CloudEnvironmentServiceType, string> = {
   SPECKLE: '3D Models',
   LIVEKIT: 'LiveKit',
   LIVEKIT_RECORDING: 'LiveKit Recording',
+  STUDIO_WORKER: 'Studio Worker',
 }
 
 const SERVICE_ICONS: Record<
@@ -128,6 +130,7 @@ const SERVICE_ICONS: Record<
   SPECKLE: Box,
   LIVEKIT: AudioLines,
   LIVEKIT_RECORDING: CircleDot,
+  STUDIO_WORKER: Hammer,
 }
 
 /** Label for one custom-domain check (DNS or TLS) — see the Domain card. */
@@ -745,6 +748,7 @@ export function OverviewTab({
     SPECKLE: 'speckle',
     LIVEKIT: 'voice',
     LIVEKIT_RECORDING: 'voice-recording',
+    STUDIO_WORKER: 'studio-worker',
   }
 
   const getServiceEnabled = (type: CloudEnvironmentServiceType) =>
