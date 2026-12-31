@@ -45,15 +45,13 @@ import {
   DOCLING_PREFIX,
   PAPERLESS_PREFIX,
   SPECKLE_PREFIX,
-  STUDIO_WORKER_PREFIX,
-  studioWorkerListed,
   VOICE_PREFIX,
   VOICE_RECORDING_PREFIX,
   type AddonConfigStore,
   type AddonControl,
   type AddonId,
 } from '@/modules/cloud/lib/addons'
-import { useServiceAddon } from '@/modules/cloud/hooks/use-service-addon'
+import { useServiceAddon, useStudioWorkerAddon } from '@/modules/cloud/hooks/use-service-addon'
 import { useWorkflowsAddon } from '@/modules/cloud/hooks/use-workflows-addon'
 import { DetailPageSkeleton } from '@/modules/shared/components/page-shell'
 import { RequireLogin } from '@/modules/shared/components/renown/require-login'
@@ -311,13 +309,11 @@ function EnvironmentDetail({ documentId }: { documentId: string }) {
         ? undefined
         : 'Turn on LiveKit first.',
     }),
-    studioWorker: useServiceAddon({
+    studioWorker: useStudioWorkerAddon({
+      environmentId: documentId,
       services: state?.services,
-      type: 'STUDIO_WORKER',
-      prefix: STUDIO_WORKER_PREFIX,
       enableService,
       disableService,
-      hidden: !studioWorkerListed(documentId),
     }),
     workflows: useWorkflowsAddon({
       tenantId,
