@@ -21,7 +21,7 @@ describe('GET /api/registry/manifest', () => {
     )
     const res = await GET(
       new NextRequest(
-        'http://localhost/api/registry/manifest?registry=https://registry.example&package=@powerhousedao/workflow',
+        'http://localhost/api/registry/manifest?registry=https://registry.vetra.io&package=@powerhousedao/workflow',
       ),
     )
     const body = (await res.json()) as { config: Array<{ name: string }> }
