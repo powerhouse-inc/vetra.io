@@ -109,6 +109,24 @@ export function customDomainServiceHost(
   return `${CUSTOM_DOMAIN_PREFIX[type]}.${customDomain}`
 }
 
+/** Every host on which the environment's own Switchboard may answer. */
+export function switchboardHosts(env: {
+  services: ServiceLike[]
+  apexService: string | null | undefined
+  subdomain: string | null | undefined
+  customDomain: string | null | undefined
+  baseDomain: string
+}): string[] {
+  const { services, apexService, subdomain, customDomain, baseDomain } = env
+  const service = services.find((s) => s.enabled && s.type === 'SWITCHBOARD')
+  if (!service) return []
+  const isApex = isTypeAtApex(services, apexService, 'SWITCHBOARD')
+  const generic =
+    subdomain && resolveGenericHost(subdomain, service.prefix ?? 'switchboard', isApex, baseDomain)
+  const custom = customDomainServiceHost(services, apexService, customDomain, 'SWITCHBOARD')
+  return [generic, custom].filter((host): host is string => !!host)
+}
+
 /** Every host the backend serves (and checks) under the custom domain. */
 export function customDomainHosts(
   services: ServiceLike[],

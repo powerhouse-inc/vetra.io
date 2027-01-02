@@ -16,9 +16,7 @@ export function ownRegistry(value: string | null): string | null {
 
 /** An npm name, with or without a scope: never a path or another host. */
 export function isPackageName(value: string | null): value is string {
-  return (
-    !!value && /^(@[a-z0-9~-][a-z0-9._~-]*\/)?[a-z0-9~-][a-z0-9._~-]*$/i.test(value)
-  )
+  return !!value && /^(@[a-z0-9~-][a-z0-9._~-]*\/)?[a-z0-9~-][a-z0-9._~-]*$/i.test(value)
 }
 
 /** A version or a dist-tag, as it goes into a registry path. */

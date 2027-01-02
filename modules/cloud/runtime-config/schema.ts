@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { clientModeIssues } from './client-mode'
 
 /**
  * Zod schema mirroring the runtime-config JSON Schema's `connect.*` subtree.
@@ -32,6 +33,8 @@ export const defaultDriveSchema = z
     url: z.string().min(1, 'URL is required'),
     name: z.string().nullable().optional(),
     icon: z.string().nullable().optional(),
+    backend: z.string().min(1).optional(),
+    sync: z.boolean().optional(),
   })
   .strict()
 
@@ -106,6 +109,36 @@ export const reactorSchema = z
   })
   .strict()
 
+export const remoteBackendSchema = z
+  .object({
+    name: z.string().min(1),
+    url: z.string().min(1),
+    requestTimeoutMs: z.number().int().positive().optional(),
+    breaker: z
+      .union([
+        z.literal(false),
+        z
+          .object({
+            failures: z.number().int().min(1).optional(),
+            openMs: z.number().int().nonnegative().optional(),
+          })
+          .strict(),
+      ])
+      .optional(),
+    realtime: z.boolean().optional(),
+  })
+  .strict()
+
+/** `router.newDrives` isn't taken: drives that people make stay in their browser. */
+export const instanceSchema = z
+  .object({
+    namespace: z.string().nullable().optional(),
+    reactorWorker: z.boolean().optional(),
+    reactorClient: z.enum(['in-process', 'worker', 'remote', 'router']).optional(),
+    remoteBackends: z.array(remoteBackendSchema).optional(),
+  })
+  .strict()
+
 export const connectRuntimeConfigSchema = z
   .object({
     branding: brandingSchema.optional(),
@@ -115,8 +148,14 @@ export const connectRuntimeConfigSchema = z
     renown: renownSchema.optional(),
     sentry: sentrySchema.optional(),
     reactor: reactorSchema.optional(),
+    instance: instanceSchema.optional(),
   })
   .strict()
+  .superRefine((config, context) => {
+    for (const { path, message } of clientModeIssues(config)) {
+      context.addIssue({ code: 'custom', path, message })
+    }
+  })
 
 export type ConnectRuntimeConfigFormValues = z.infer<typeof connectRuntimeConfigSchema>
 
@@ -173,6 +212,8 @@ export const connectRuntimeConfigJsonSchema = {
               url: { type: 'string' },
               name: { type: ['string', 'null'] },
               icon: { type: ['string', 'null'] },
+              backend: { type: 'string', minLength: 1 },
+              sync: { type: 'boolean' },
             },
           },
         },
@@ -213,6 +254,42 @@ export const connectRuntimeConfigJsonSchema = {
         url: { type: 'string' },
         networkId: { type: 'string' },
         chainId: { type: 'number' },
+      },
+    },
+    instance: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        namespace: { type: ['string', 'null'] },
+        reactorWorker: { type: 'boolean' },
+        reactorClient: { type: 'string', enum: ['in-process', 'worker', 'remote', 'router'] },
+        remoteBackends: {
+          type: 'array',
+          items: {
+            type: 'object',
+            additionalProperties: false,
+            required: ['name', 'url'],
+            properties: {
+              name: { type: 'string', minLength: 1 },
+              url: { type: 'string', minLength: 1 },
+              requestTimeoutMs: { type: 'integer', minimum: 1 },
+              breaker: {
+                anyOf: [
+                  { const: false },
+                  {
+                    type: 'object',
+                    additionalProperties: false,
+                    properties: {
+                      failures: { type: 'integer', minimum: 1 },
+                      openMs: { type: 'integer', minimum: 0 },
+                    },
+                  },
+                ],
+              },
+              realtime: { type: 'boolean' },
+            },
+          },
+        },
       },
     },
     reactor: {

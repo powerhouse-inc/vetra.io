@@ -8,7 +8,9 @@ import addFormats from 'ajv-formats'
 import { AlertCircle, CheckCircle2 } from 'lucide-react'
 import { useMemo } from 'react'
 
+import { clientModeIssues } from '@/modules/cloud/runtime-config/client-mode'
 import { connectRuntimeConfigJsonSchema } from '@/modules/cloud/runtime-config/schema'
+import type { PHConnectRuntimeConfig } from '@/modules/cloud/runtime-config/types'
 import { cn } from '@/shared/lib/utils'
 
 const ajv = new Ajv({ allErrors: true, strict: false })
@@ -38,8 +40,13 @@ export function validateJsonString(value: string): JsonValidationResult {
       ],
     }
   }
-  const ok = validate(parsed)
-  if (ok) return { ok: true, parsed }
+  if (validate(parsed)) {
+    const issues = clientModeIssues(parsed as PHConnectRuntimeConfig).map(({ path, message }) => ({
+      path: `/${path.join('/')}`,
+      message,
+    }))
+    return issues.length > 0 ? { ok: false, issues } : { ok: true, parsed }
+  }
   return {
     ok: false,
     issues: (validate.errors ?? []).map(errorToIssue),

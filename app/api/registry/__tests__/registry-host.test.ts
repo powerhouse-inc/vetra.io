@@ -9,7 +9,9 @@ afterEach(() => vi.unstubAllGlobals())
 
 const ROUTES = { manifest, packages, versions }
 const ask = (route: keyof typeof ROUTES, params: Record<string, string>) =>
-  ROUTES[route](new NextRequest(`http://localhost/api/registry/${route}?${new URLSearchParams(params)}`))
+  ROUTES[route](
+    new NextRequest(`http://localhost/api/registry/${route}?${new URLSearchParams(params)}`),
+  )
 
 describe.each(['manifest', 'packages', 'versions'] as const)('GET /api/registry/%s', (route) => {
   it.each([
@@ -39,7 +41,9 @@ describe.each(['manifest', 'versions'] as const)('GET /api/registry/%s, the pack
   it.each(['/example.com/x', '../../x', 'a?b'])('refuses %s', async (name) => {
     const fetched = vi.fn(() => Response.json({}))
     vi.stubGlobal('fetch', fetched)
-    expect((await ask(route, { registry: 'https://registry.vetra.io', package: name })).status).toBe(400)
+    expect(
+      (await ask(route, { registry: 'https://registry.vetra.io', package: name })).status,
+    ).toBe(400)
     expect(fetched).not.toHaveBeenCalled()
   })
 })
@@ -47,7 +51,11 @@ describe.each(['manifest', 'versions'] as const)('GET /api/registry/%s, the pack
 it('refuses a version that is none', async () => {
   const fetched = vi.fn(() => Response.json({}))
   vi.stubGlobal('fetch', fetched)
-  const res = await ask('manifest', { registry: 'https://registry.vetra.io', package: 'a', version: '../../x' })
+  const res = await ask('manifest', {
+    registry: 'https://registry.vetra.io',
+    package: 'a',
+    version: '../../x',
+  })
   expect(res.status).toBe(400)
   expect(fetched).not.toHaveBeenCalled()
 })

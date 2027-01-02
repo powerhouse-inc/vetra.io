@@ -5,6 +5,12 @@ import { Info, KeyRound, Layers, Package as PackageIcon, Tag, Trash2 } from 'luc
 import { useEffect, useImperativeHandle, useMemo, forwardRef } from 'react'
 import { useFieldArray, useForm, type Path, type UseFormReturn } from 'react-hook-form'
 
+import {
+  isClientMode,
+  withClientMode,
+  withDriveServed,
+  withoutClientMode,
+} from '@/modules/cloud/runtime-config/client-mode'
 import { DEFAULT_CONNECT_CONFIG, isOverridden } from '@/modules/cloud/runtime-config/defaults'
 import {
   connectRuntimeConfigSchema,
@@ -50,6 +56,8 @@ type Props = {
   /** Called on every edit with the latest overrides (after pruning equal-to-default fields). */
   onChange: (overrides: PHConnectRuntimeConfig) => void
   disabled?: boolean
+  /** Where the environment's own Switchboard answers. */
+  switchboardHosts?: readonly string[]
 }
 
 /**
@@ -62,7 +70,7 @@ type Props = {
  * there are no per-field reset affordances.
  */
 export const RuntimeConfigForm = forwardRef<RuntimeConfigFormHandle, Props>(
-  function RuntimeConfigForm({ overrides, onChange, disabled }, ref) {
+  function RuntimeConfigForm({ overrides, onChange, disabled, switchboardHosts = [] }, ref) {
     const formValues = useMemo(() => buildFormValues(overrides), [overrides])
 
     const form = useForm<ConnectRuntimeConfigFormValues>({
@@ -96,7 +104,12 @@ export const RuntimeConfigForm = forwardRef<RuntimeConfigFormHandle, Props>(
           <BrandingSection form={form} overrides={overrides} />
           <AppSection form={form} overrides={overrides} />
           <PackagesSection form={form} overrides={overrides} />
-          <DrivesSection form={form} overrides={overrides} />
+          <DrivesSection
+            form={form}
+            overrides={overrides}
+            onChange={onChange}
+            switchboardHosts={switchboardHosts}
+          />
           <RenownSection form={form} overrides={overrides} />
         </form>
       </Form>
@@ -217,7 +230,12 @@ function PackagesSection({ form, overrides }: SectionProps) {
   )
 }
 
-function DrivesSection({ form, overrides }: SectionProps) {
+function DrivesSection({
+  form,
+  overrides,
+  onChange,
+  switchboardHosts,
+}: SectionProps & Required<Pick<Props, 'onChange' | 'switchboardHosts'>>) {
   const { fields, append, remove } = useFieldArray({
     control: form.control,
     name: 'drives.defaultDrives',
@@ -245,6 +263,13 @@ function DrivesSection({ form, overrides }: SectionProps) {
         options={['preserve-all', 'preserve-by-url-and-detach']}
         nullable
         nullableLabel="(default — not set)"
+      />
+
+      <ClientModeField
+        overrides={overrides}
+        onChange={onChange}
+        switchboardHosts={switchboardHosts}
+        disabled={form.formState.disabled}
       />
 
       <div className="space-y-2">
@@ -295,7 +320,12 @@ function DrivesSection({ form, overrides }: SectionProps) {
                     aria-label={`Drive ${i + 1} URL`}
                     placeholder="https://drive-url"
                     className="bg-background font-mono text-xs"
-                    {...form.register(`drives.defaultDrives.${i}.url` as const)}
+                    {...form.register(`drives.defaultDrives.${i}.url` as const, {
+                      onBlur: () => {
+                        const next = withDriveServed(overrides, switchboardHosts, i)
+                        if (next !== overrides) onChange(next)
+                      },
+                    })}
                   />
                   <div className="grid grid-cols-2 gap-2">
                     <Input
@@ -329,6 +359,36 @@ function DrivesSection({ form, overrides }: SectionProps) {
         )}
       </div>
     </SectionCard>
+  )
+}
+
+/** One switch for the four settings of Connect's client mode. */
+function ClientModeField({
+  overrides,
+  onChange,
+  switchboardHosts,
+  disabled,
+}: Pick<Props, 'overrides' | 'onChange' | 'disabled'> & { switchboardHosts: readonly string[] }) {
+  const isOn = isClientMode(overrides)
+  const on = withClientMode(overrides, switchboardHosts)
+  const label = 'Read shared drives from the Switchboard, without a copy in the browser'
+  return (
+    <FieldShell
+      label={label}
+      overridden={isOn}
+      description={
+        isOn || on
+          ? "For the default drives on this environment's own Switchboard. Drives that people make themselves stay in their browser. Connect has to be version 6.3 or later."
+          : "Add a default drive on this environment's own Switchboard first."
+      }
+    >
+      <Switch
+        checked={isOn}
+        onCheckedChange={(v) => onChange(v ? (on ?? overrides) : withoutClientMode(overrides))}
+        disabled={disabled || (!isOn && !on)}
+        aria-label={label}
+      />
+    </FieldShell>
   )
 }
 
@@ -702,6 +762,7 @@ export function buildFormValues(overrides: PHConnectRuntimeConfig): ConnectRunti
     },
     // No field shows it: it is set in the JSON view, and has to survive here.
     reactor: overrides.reactor,
+    instance: overrides.instance,
   }
 }
 
@@ -813,6 +874,7 @@ export function pruneToOverrides(values: ConnectRuntimeConfigFormValues): PHConn
   if (Object.keys(renown).length > 0) out.renown = renown
 
   if (values.reactor !== undefined) out.reactor = values.reactor
+  if (values.instance !== undefined) out.instance = values.instance
 
   return out
 }

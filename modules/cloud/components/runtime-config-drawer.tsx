@@ -60,6 +60,8 @@ type Props = {
   envLabel?: string | null
   /** Hide Save / Reset / Edit controls when the viewer cannot mutate the env. */
   readOnly?: boolean
+  /** Where the environment's own Switchboard answers, for Connect's client mode. */
+  switchboardHosts?: readonly string[]
   /** Initial tab to show. Defaults to 'form'. */
   initialTab?: 'form' | 'json'
 }
@@ -81,6 +83,7 @@ export function RuntimeConfigDrawer({
   onSave,
   envLabel,
   readOnly,
+  switchboardHosts,
   initialTab = 'form',
 }: Props) {
   // The persisted connect.* overrides live on the env document at
@@ -292,6 +295,7 @@ export function RuntimeConfigDrawer({
                 overrides={draftOverrides}
                 onChange={handleFormChange}
                 disabled={readOnly || isSaving}
+                switchboardHosts={switchboardHosts}
               />
             </TabsContent>
             <TabsContent value="json" className="mt-0 h-full min-h-[420px]">
