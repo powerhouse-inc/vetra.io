@@ -1,5 +1,6 @@
 'use client'
 
+import { useRenown } from '@powerhousedao/reactor-browser'
 import {
   ArrowDownCircle,
   ArrowUpCircle,
@@ -13,7 +14,11 @@ import {
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 
-import { fetchEnvironmentReleaseHistory, fetchLatestRelease } from '@/modules/cloud/graphql'
+import {
+  fetchEnvironmentReleaseHistory,
+  fetchLatestRelease,
+  getAuthToken,
+} from '@/modules/cloud/graphql'
 import { useDebouncedOptimistic } from '@/modules/cloud/hooks/use-debounced-optimistic'
 import { describeCloudError } from '@/modules/cloud/lib/cloud-error'
 import type {
@@ -148,13 +153,15 @@ export function AutoUpdateCard({
 
   // Release history feed — refetched when the env's service versions move
   // (a bump lands, a rollback happens, etc.).
+  const renown = useRenown()
   const [history, setHistory] = useState<ReleaseHistoryEntry[]>([])
   const versionFingerprint = enabledServices.map((s) => `${s.type}:${s.version ?? ''}`).join('|')
   useEffect(() => {
     let cancelled = false
     void (async () => {
       try {
-        const rows = await fetchEnvironmentReleaseHistory(environment.id, 10)
+        const token = await getAuthToken(renown)
+        const rows = await fetchEnvironmentReleaseHistory(environment.id, 10, token)
         if (!cancelled) setHistory(rows)
       } catch {
         // non-fatal — feed just stays stale
@@ -163,7 +170,7 @@ export function AutoUpdateCard({
     return () => {
       cancelled = true
     }
-  }, [environment.id, versionFingerprint])
+  }, [environment.id, versionFingerprint, renown])
 
   const [isUpdating, setIsUpdating] = useState(false)
   const handleUpdateNow = useCallback(async () => {

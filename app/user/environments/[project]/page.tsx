@@ -562,6 +562,7 @@ function EnvironmentDetail({ documentId }: { documentId: string }) {
           runtimeConfig={runtimeConfig}
           onSaveRuntimeConfig={detail.setRuntimeConfig}
           runtimeConfigSupported={detail.runtimeConfigSupported}
+          customDomain={customDomain}
         />
       )}
       {state && environment && drawer.scope?.kind === 'agent' && drawerAgent && (

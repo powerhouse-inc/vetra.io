@@ -23,6 +23,32 @@ export type DefaultDrive = {
   url: string
   name?: string | null
   icon?: string | null
+  /** Client mode: which of `instance.remoteBackends` serves it. */
+  backend?: string
+  /** Client mode: `false` for no copy in the browser. */
+  sync?: boolean
+}
+
+/** A Switchboard that Connect reads and writes drives on. */
+export type RemoteBackend = {
+  name: string
+  /** The address of any drive on it. */
+  url: string
+  requestTimeoutMs?: number
+  breaker?: false | { failures?: number; openMs?: number }
+  realtime?: boolean
+}
+
+/**
+ * Which reactor Connect runs. `router` is its client mode. The source of truth
+ * is `connectRuntimeInstanceSchema` in packages/shared/connect/
+ * connect-config-schema.ts: the published JSON Schema leaves these out.
+ */
+export type ConnectInstance = {
+  namespace?: string | null
+  reactorWorker?: boolean
+  reactorClient?: 'in-process' | 'worker' | 'remote' | 'router'
+  remoteBackends?: RemoteBackend[]
 }
 
 /** Hero image on the empty home screen. URL or path; null/omitted uses the bundled default image. */
@@ -77,6 +103,20 @@ export type ConnectSentry = {
   tracing?: boolean
 }
 
+/**
+ * The reactor's own permission checks. They have to be the same on the
+ * Switchboard (`REACTOR_DOCUMENT_DECISIONS`, `REACTOR_AUTH_*`), and each needs
+ * the one before it.
+ */
+export type ConnectReactor = {
+  featureFlags?: {
+    documentDecisions?: boolean
+    authEnforcement?: boolean
+    authGroups?: boolean
+    authConditions?: boolean
+  }
+}
+
 export type PHConnectRuntimeConfig = {
   branding?: ConnectBranding
   app?: ConnectApp
@@ -84,6 +124,10 @@ export type PHConnectRuntimeConfig = {
   drives?: ConnectDrives
   renown?: ConnectRenown
   sentry?: ConnectSentry
+  /** Only in the JSON view. */
+  reactor?: ConnectReactor
+  /** The form has one switch for it: see client-mode.ts. */
+  instance?: ConnectInstance
 }
 
 /**
