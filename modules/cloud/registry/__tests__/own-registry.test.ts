@@ -33,24 +33,41 @@ describe('ownRegistry', () => {
   })
 
   it('keeps nothing but the host of what it was given', () => {
-    expect(ownRegistry('https://a:b@registry.vetra.io/x/../y?z=1#q')).toBe('https://registry.vetra.io')
+    expect(ownRegistry('https://a:b@registry.vetra.io/x/../y?z=1#q')).toBe(
+      'https://registry.vetra.io',
+    )
   })
 })
 
 describe('isPackageName', () => {
-  it.each(['document-model', '@powerhousedao/vetra-cloud-package', '@froid1911/power-chat', 'a.b_c~d'])(
-    'takes %s',
-    (name) => expect(isPackageName(name)).toBe(true),
-  )
-  it.each([null, '', '/example.com/x', '//example.com', '../x', 'a/b', '@a/b/c', 'a?b', 'a#b', 'a b', '@a', 'a%2fb', '..'])(
-    'refuses %s',
-    (name) => expect(isPackageName(name)).toBe(false),
-  )
+  it.each([
+    'document-model',
+    '@powerhousedao/vetra-cloud-package',
+    '@froid1911/power-chat',
+    'a.b_c~d',
+  ])('takes %s', (name) => expect(isPackageName(name)).toBe(true))
+  it.each([
+    null,
+    '',
+    '/example.com/x',
+    '//example.com',
+    '../x',
+    'a/b',
+    '@a/b/c',
+    'a?b',
+    'a#b',
+    'a b',
+    '@a',
+    'a%2fb',
+    '..',
+  ])('refuses %s', (name) => expect(isPackageName(name)).toBe(false))
 })
 
 describe('isVersionOrTag', () => {
   it.each(['1.2.3', '6.4.0-next.19-studio.8', 'latest', '1.0.0+build'])('takes %s', (v) =>
     expect(isVersionOrTag(v)).toBe(true),
   )
-  it.each(['', '../x', '1/2', '1?x', '1#x', '..'])('refuses %s', (v) => expect(isVersionOrTag(v)).toBe(false))
+  it.each(['', '../x', '1/2', '1?x', '1#x', '..'])('refuses %s', (v) =>
+    expect(isVersionOrTag(v)).toBe(false),
+  )
 })
