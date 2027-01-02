@@ -25,7 +25,7 @@ import { useEnvironmentEvents } from '@/modules/cloud/hooks/use-environment-even
 import { useEnvironmentLogs } from '@/modules/cloud/hooks/use-environment-logs'
 import { useEnvironmentMetrics } from '@/modules/cloud/hooks/use-environment-metrics'
 import { getServiceQuota } from '@/modules/cloud/lib/resource-maps'
-import { resolveGenericHost, isTypeAtApex } from '@/modules/cloud/lib/env-host'
+import { resolveGenericHost, isTypeAtApex, switchboardHosts } from '@/modules/cloud/lib/env-host'
 import { extractRestartTimestamps } from '@/modules/cloud/lib/restart-events'
 import type {
   BackupCadence,
@@ -142,6 +142,8 @@ type Props = {
   runtimeConfig?: { connect?: Record<string, unknown>; packageRegistryUrl?: string } | null
   onSaveRuntimeConfig?: (config: Record<string, unknown> | null) => Promise<void>
   runtimeConfigSupported?: boolean
+  /** For Connect's runtime config: its own Switchboard may answer there, too. */
+  customDomain?: string | null
 }
 
 export function ServiceDetailDrawer({
@@ -165,6 +167,7 @@ export function ServiceDetailDrawer({
   runtimeConfig,
   onSaveRuntimeConfig,
   runtimeConfigSupported,
+  customDomain,
 }: Props) {
   // The Switchboard service is the chart's gating service for the CNPG
   // database cluster, so its drawer also surfaces DB backups. CONNECT and
@@ -499,6 +502,10 @@ export function ServiceDetailDrawer({
           onSave={onSaveRuntimeConfig}
           envLabel={subdomain}
           readOnly={!canEdit}
+          switchboardHosts={switchboardHosts({
+            ...{ services, apexService, subdomain, customDomain },
+            baseDomain: 'vetra.io',
+          })}
         />
       )}
     </>
