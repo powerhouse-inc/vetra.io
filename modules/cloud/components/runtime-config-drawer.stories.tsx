@@ -26,11 +26,13 @@ function DrawerHarness({
   readOnly,
   initiallyOpen = true,
   initialOverrides,
+  switchboardHosts,
 }: {
   envLabel?: string
   readOnly?: boolean
   initiallyOpen?: boolean
   initialOverrides?: PHConnectRuntimeConfig
+  switchboardHosts?: readonly string[]
 }) {
   const [open, setOpen] = useState(initiallyOpen)
   const [runtimeConfig, setRuntimeConfig] = useState<{
@@ -59,6 +61,7 @@ function DrawerHarness({
         onSave={onSave}
         envLabel={envLabel ?? 'My Project Env'}
         readOnly={readOnly}
+        switchboardHosts={switchboardHosts}
       />
       <Toaster />
     </div>
@@ -120,5 +123,26 @@ export const ClosedThenOpen: Story = {
     envLabel: 'My Project Env',
     initiallyOpen: false,
     initialOverrides: MOCK_PAYLOAD_WITH_OVERRIDES.overrides,
+  },
+}
+
+/**
+ * Connect's client mode: one switch in "Drives" fills in all four settings for
+ * the default drives on the environment's own Switchboard. The JSON tab shows
+ * them.
+ */
+export const ClientMode: Story = {
+  args: {
+    envLabel: 'My Project Env',
+    initialOverrides: {
+      drives: {
+        defaultDrives: [
+          { url: 'https://switchboard.example.com/d/calendar', name: 'Calendar' },
+          { url: 'https://switchboard.example.com/d/billing', name: 'Billing' },
+          { url: 'https://elsewhere.example.org/d/docs', name: 'Docs' },
+        ],
+      },
+    },
+    switchboardHosts: ['switchboard.example.com'],
   },
 }

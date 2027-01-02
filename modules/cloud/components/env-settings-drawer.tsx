@@ -594,7 +594,7 @@ function DangerZone({
               <div className="flex-1">
                 <p className="font-medium">Terminate</p>
                 <p className="text-muted-foreground text-xs">
-                  Stop all services and begin teardown.
+                  Stop all services and remove the database. Its backup is kept.
                 </p>
               </div>
               <AlertDialog
@@ -610,8 +610,8 @@ function DangerZone({
                   <AlertDialogHeader>
                     <AlertDialogTitle>Terminate &ldquo;{displayName}&rdquo;?</AlertDialogTitle>
                     <AlertDialogDescription>
-                      All services stop and the environment starts tearing down, so it goes offline
-                      right away.
+                      All services stop, so the environment goes offline right away. Its database is
+                      removed, and only the backup is kept.
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
